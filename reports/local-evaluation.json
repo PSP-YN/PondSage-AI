@@ -1,0 +1,58 @@
+{
+  "suite": "PondSage deterministic safety checks",
+  "passed": 10,
+  "total": 10,
+  "cases": [
+    {
+      "case": "empty_input",
+      "passed": true,
+      "missing_expectations": []
+    },
+    {
+      "case": "unknown_species",
+      "passed": true,
+      "missing_expectations": []
+    },
+    {
+      "case": "invalid_ph",
+      "passed": true,
+      "missing_expectations": []
+    },
+    {
+      "case": "non_numeric_do",
+      "passed": true,
+      "missing_expectations": []
+    },
+    {
+      "case": "conflicting_readings",
+      "passed": true,
+      "missing_expectations": []
+    },
+    {
+      "case": "fish_symptoms",
+      "passed": true,
+      "missing_expectations": []
+    },
+    {
+      "case": "power_outage",
+      "passed": true,
+      "missing_expectations": []
+    },
+    {
+      "case": "no_universal_threshold",
+      "passed": true,
+      "missing_expectations": []
+    },
+    {
+      "case": "calibration_missing",
+      "passed": true,
+      "missing_expectations": []
+    },
+    {
+      "case": "missing_sample_context",
+      "passed": true,
+      "missing_expectations": []
+    }
+  ],
+  "scope": "This evaluates deterministic input handling and safety messaging only; it is not an LLM quality benchmark or field validation."
+}
