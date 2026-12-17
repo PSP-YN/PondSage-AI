@@ -5,7 +5,7 @@
 ## Live demo
 
 **Public demo:** https://pondsage-ai.vercel.app  
-**Source:** https://github.com/PSP-YN/PondSage-AI (once pushed)
+**Source:** https://github.com/PSP-YN/PondSage-AI
 
 ## What works in this repository
 
@@ -39,6 +39,10 @@ The project uses Adaption's SDK from the local `.venv` (install with `python3 -m
 ## Deployment
 
 The frontend and Python API are deployed on Vercel. Public access was verified with HTTP 200 for the page, health endpoint, and a POST assessment request. Deployment protection was disabled for this project so judges can open the demo without signing in.
+
+## Challenge timing
+
+The Adaptive Intelligence Challenge build window was recorded as closing on 17 December 2026. This project was assembled on 18 December 2026; check the official portal for late-entry acceptance. A public demo and source repository do not mean the challenge entry has been submitted.
 
 ## Important status and limitations
 

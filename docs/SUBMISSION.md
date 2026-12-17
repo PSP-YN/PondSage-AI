@@ -55,4 +55,4 @@ The Adaptive Intelligence Challenge build window was recorded as closing on 17 D
 ## Public links
 
 - Demo: https://pondsage-ai.vercel.app
-- Source repository: https://github.com/PSP-YN/PondSage-AI (after the public push is complete).
+- Source repository: https://github.com/PSP-YN/PondSage-AI
