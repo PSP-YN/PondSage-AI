@@ -56,3 +56,9 @@ The Adaptive Intelligence Challenge build window was recorded as closing on 17 D
 
 - Demo: https://pondsage-ai.vercel.app
 - Source repository: https://github.com/PSP-YN/PondSage-AI
+
+## Presentation assets
+
+- `submission/PondSage_AI_Pitch_Deck.pptx` — editable six-slide pitch deck.
+- `submission/PondSage_AI_Pitch_Deck.pdf` — six-page PDF export.
+- `docs/DEMO_SCRIPT.md` — 120-second demo walkthrough.

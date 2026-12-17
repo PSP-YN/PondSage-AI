@@ -56,4 +56,5 @@ The prototype deliberately does not apply universal numeric water-quality thresh
 - Evidence register: `docs/SOURCES.md`
 - Adaption workflow docs: `docs/adaptive-data.md`, `docs/quickstart.md`
 - Current Adaption job status: `docs/ADAPTION_STATUS.md`
+- Pitch deck: `submission/PondSage_AI_Pitch_Deck.pptx` and PDF export.
 - Local deterministic evaluation: `reports/local-evaluation.json`

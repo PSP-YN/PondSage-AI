@@ -7,7 +7,7 @@
 Open PondSage. Show the measurement form and the evidence-first notice. Explain that unknown fields are intentionally left blank rather than guessed.
 
 **0:35–0:55 — Normal workflow**  
-Enter a species, life stage, pH and dissolved-oxygen reading. Submit. Show the missing-context checklist and explain why the app does not claim the pond is safe from two values.
+Enter an illustrative sample: Rohu, grow-out, pH 7.1, dissolved oxygen 5.2 mg/L, dawn sampling, calibrated instrument. These are demo inputs, not thresholds or safety claims. Submit. Show the missing-context checklist and explain why the app does not claim the pond is safe from two values.
 
 **0:55–1:15 — Edge case**  
 Check conflicting readings and unusual fish behaviour. Submit. Show repeat measurement and extension referral language. State that the tool does not diagnose or prescribe.
