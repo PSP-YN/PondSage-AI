@@ -1,0 +1,17 @@
+{
+  "do_mg_l": 5.2,
+  "ph": 7.6,
+  "turbidity_cm": 28,
+  "tan_n_mg_l": 0.18,
+  "tan_as_nh3_mg_l": null,
+  "nh3_mg_l": null,
+  "temperature_c": 28.5,
+  "tds_ppt": 0.3,
+  "collection_year": 2026,
+  "collection_month": 6,
+  "region": "Eluru",
+  "measurement_period": "2025_onward",
+  "species": "Indian major carp",
+  "weather": "Clear",
+  "ammonia_protocol": "TAN_N"
+}

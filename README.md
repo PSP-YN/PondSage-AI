@@ -72,7 +72,17 @@ Clone the licensed source dataset, then run:
 /home/psp/.venvs/pondsage-ml/bin/python scripts/export_adaption_training.py
 ```
 
-To run an offline research prediction, provide a JSON file containing the model feature names and run `scripts/predict_fwi_record.py`. The prediction must not be used to trigger farm interventions.
+To run the released research classifier locally, download its weights from Hugging Face:
+
+```bash
+python3 -m pip install huggingface_hub
+hf download pspyn/PondSage-AI fwi-range-classifier/pondsage_fwi_range_classifier.joblib --local-dir models/pondsage
+python3.12 scripts/predict_fwi_record.py \
+  --model models/pondsage/fwi-range-classifier/pondsage_fwi_range_classifier.joblib \
+  --input examples/fwi_sample_record.json
+```
+
+The same weights are available as a [Kaggle Model](https://www.kaggle.com/models/pspyn13/pondsage-fwi-range-label-classifier/ScikitLearn/sklearn-fwi-range-classifier). Full usage and safety limitations are in `release/fwi-range-classifier/README.md`. The prediction must not be used to trigger farm interventions.
 
 ## Deployment
 

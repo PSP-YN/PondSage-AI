@@ -17,3 +17,5 @@ data/generated_adaption_pilot.jsonl
 .venv-ml/
 artifacts/fwi_classifier/*.joblib
 /tmp/fwi-farm-data-india/
+# Published model binary is hosted on Hugging Face and Kaggle; keep Git source-only
+release/fwi-range-classifier/pondsage_fwi_range_classifier.joblib
