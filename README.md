@@ -7,7 +7,8 @@
 - **Public demo:** https://pondsage-ai.vercel.app
 - **Source:** https://github.com/PSP-YN/PondSage-AI
 - **Kaggle evidence demo:** https://www.kaggle.com/code/pspyn13/pondsage-ai-evidence-first-demo
-- **Hugging Face card:** https://huggingface.co/pspyn/PondSage-AI
+- **Hugging Face model + released weights:** https://huggingface.co/pspyn/PondSage-AI/tree/main/fwi-range-classifier
+- **Kaggle model + released weights:** https://www.kaggle.com/models/pspyn13/pondsage-fwi-range-label-classifier/ScikitLearn/sklearn-fwi-range-classifier
 
 ## Product prototype
 
@@ -32,7 +33,7 @@ See [`docs/FWI_DATASET_CARD.md`](docs/FWI_DATASET_CARD.md) for source attributio
 
 ## Adaption LLM status
 
-The sanitized train-only dataset is uploaded to Adaption (`f0232269-4079-4255-ad57-1789a46dcc34`). Adaptive Data was estimated at 79 credits / approximately 108 minutes. The estimate did not launch a job or consume credits. AutoScientist recommended Qwen/Qwen3.5-2B with LoRA, but no adaptation job, fine-tuned LLM, LoRA checkpoint, or LLM weights have been produced yet. Training requires a separate cost estimate and approval.
+The sanitized train-only dataset is uploaded to Adaption (`f0232269-4079-4255-ad57-1789a46dcc34`). The user-approved 79-credit Adaptive Data job is running (estimated 108 minutes). It has not completed. AutoScientist recommends Qwen/Qwen3.5-2B with LoRA. No fine-tuned LLM, LoRA checkpoint, or LLM weights have been produced yet; the separate training run requires a cost quote and approval.
 
 The previous 20-row synthetic pilot was rejected because its provider score declined from 9.0 to 8.6 and source/safety review was incomplete. It is not used for the current training set.
 

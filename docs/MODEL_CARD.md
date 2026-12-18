@@ -9,7 +9,7 @@ The public farmer-facing application remains a deterministic evidence-checking p
 **Name:** PondSage FWI Range Classifier (research artifact)
 **Architecture:** scikit-learn RandomForestClassifier pipeline
 **Task:** Predict the historical `Is WQ in range?` label recorded by the Fish Welfare Initiative's Alliance for Responsible Aquaculture programme from measured field-record features.
-**Artifact:** `artifacts/fwi_classifier/pondsage_fwi_range_classifier.joblib` (local; not yet published)
+**Artifact:** released publicly on Hugging Face and Kaggle; local copy at `artifacts/fwi_classifier/pondsage_fwi_range_classifier.joblib`
 **Metrics:** `artifacts/fwi_classifier/evaluation.json`
 **Dataset card:** `docs/FWI_DATASET_CARD.md`
 
@@ -26,9 +26,16 @@ The public farmer-facing application remains a deterministic evidence-checking p
 
 These metrics measure reproduction of a programme-specific historical flag, not biological truth or real-world aquaculture accuracy. The strong score is expected for a label derived from the same measurements. It must not be described as a fish-health prediction or as evidence that a pond is safe.
 
+## Public model-weight releases
+
+- Hugging Face: https://huggingface.co/pspyn/PondSage-AI/tree/main/fwi-range-classifier
+- Kaggle: https://www.kaggle.com/models/pspyn13/pondsage-fwi-range-label-classifier/ScikitLearn/sklearn-fwi-range-classifier
+
+Both releases contain the same 5.3 MB joblib artifact, evaluation JSON, sample input, prediction script and safety limitations. The Kaggle version was downloaded again and its inference output matched the Hugging Face release.
+
 ## Adaption language-model track
 
-- A sanitized training-only dataset of 7,833 prompt/completion pairs has been uploaded to Adaption (dataset ID `f0232269-4079-4255-ad57-1789a46dcc34`).
+- A sanitized training-only dataset of 7,833 prompt/completion pairs has been uploaded to Adaption (dataset ID `f0232269-4079-4255-ad57-1789a46dcc34`). The 79-credit Adaptive Data run was started after approval (new dataset ID `329b735a-c63e-406c-98cf-744bc9c01145`) and is still processing; progress was 0/7,833 at last check.
 - Separate balanced evaluation sets are retained locally: 300 validation examples and 400 test examples. Neither was uploaded as training data.
 - Adaptive Data estimate: 79 credits and approximately 108 minutes for 7,833 rows. This was an estimate only; no adaptation run has been launched.
 - Adaption recommended Qwen/Qwen3.5-2B with LoRA, one epoch, learning rate 1e-5, rank 16 and alpha 32. This is a recommendation, not a trained model.
