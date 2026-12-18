@@ -10,3 +10,6 @@ model-checkpoints/
 outputs/
 cache/
 .vercel/
+
+# Locally downloaded synthetic data pending review
+data/generated_adaption_pilot.jsonl

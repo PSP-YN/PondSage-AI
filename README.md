@@ -13,7 +13,7 @@
 - Python HTTP API with numeric input validation, context checks, sensor plausibility checks, conflict flags, and safe referral messaging.
 - JSON export and browser print/PDF workflow.
 - Automated unit tests and deterministic safety evaluation suite.
-- Adaption API integration scaffold and a 20-row pilot dataset generation request (still running; see `docs/ADAPTION_STATUS.md`).
+- Adaption API integration scaffold; a 20-row synthetic pilot was generated and inspected but rejected for training/public release because the provider score declined and safety/source review is incomplete (see `docs/ADAPTION_STATUS.md`).
 
 ## Run locally
 
@@ -34,7 +34,7 @@ curl -fsS http://127.0.0.1:8765/health
 
 ## Adaption workflow
 
-The project uses Adaption's SDK from the local `.venv` (install with `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`). The API key is stored in `.env`, which is excluded by `.gitignore`. Never commit or share that file. The current pilot generation request is a 20-row English aquaculture instruction dataset. Do not start Adaptive Data or AutoScientist training until the dataset has completed, been downloaded, manually reviewed, and an estimate has been reviewed. Credit-consuming runs require separate approval.
+The project uses Adaption's SDK from the local `.venv` (install with `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`). The API key is stored in `.env`, which is excluded by `.gitignore`. Never commit or share that file. The current pilot generation request is a 20-row English aquaculture instruction dataset. The 20-row pilot completed and was downloaded for inspection. It is not approved for training or release: its reported score decreased from 9.0 to 8.6, and generated content still needs source and expert safety review. No Adaptive Data or AutoScientist training was launched. Credit-consuming runs require a fresh estimate and separate approval.
 
 ## Deployment
 
@@ -46,7 +46,7 @@ The Adaptive Intelligence Challenge build window was recorded as closing on 17 D
 
 ## Important status and limitations
 
-This repository currently contains a **working deterministic prototype**, not a trained or fine-tuned AI model. The local evaluation measures input validation and safety messaging only; it is not a base-vs-adapted model benchmark or evidence of improved aquaculture advice. The Adaption pilot dataset is not yet verified as complete. Do not claim model training, field validation, scientific accuracy, live sensor integration, or production readiness until those steps are independently completed.
+This repository currently contains a **working deterministic prototype**, not a trained or fine-tuned AI model. The local evaluation measures input validation and safety messaging only; it is not a base-vs-adapted model benchmark or evidence of improved aquaculture advice. The synthetic Adaption pilot completed but was not accepted for training or release; it is not source-verified. Do not claim model training, field validation, scientific accuracy, live sensor integration, or production readiness until those steps are independently completed.
 
 The prototype deliberately does not apply universal numeric water-quality thresholds, diagnose disease, prescribe chemicals/medication, control aerators/pumps, or guarantee yield. Species, life stage, units, sampling time, test method, calibration, culture system, and local extension guidance matter.
 
@@ -55,6 +55,7 @@ The prototype deliberately does not apply universal numeric water-quality thresh
 - Dataset specification: `docs/DATASET_SPEC.md`
 - Evidence register: `docs/SOURCES.md`
 - Adaption workflow docs: `docs/adaptive-data.md`, `docs/quickstart.md`
-- Current Adaption job status: `docs/ADAPTION_STATUS.md`
+- Current Adaption job status and acceptance review: `docs/ADAPTION_STATUS.md`
+- Final submission copy: `submission/FINAL_SUBMISSION.md`
 - Pitch deck: `submission/PondSage_AI_Pitch_Deck.pptx` and PDF export.
 - Local deterministic evaluation: `reports/local-evaluation.json`
