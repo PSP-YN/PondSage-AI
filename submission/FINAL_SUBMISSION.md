@@ -33,11 +33,11 @@ Python, HTML, CSS, JavaScript, Vercel, and the Adaption SDK for a documented syn
 ## Links
 - Live demo: https://pondsage-ai.vercel.app
 - Public source: https://github.com/PSP-YN/PondSage-AI
-- Public Kaggle notebook: https://www.kaggle.com/code/pspyn13/pondsage-ai-evidence-first-demo (published under the verified `pspyn13` account; execution status was still RUNNING at last check)
+- Public Kaggle notebook: https://www.kaggle.com/code/pspyn13/pondsage-ai-evidence-first-demo (published under the verified `pspyn13` account; latest run reached COMPLETE, and the execution log confirms the core import, sample scenario and input-validation smoke checks passed).
 - Hugging Face model card: https://huggingface.co/pspyn/PondSage-AI (prototype card only; no trained weights are released)
 - Pitch deck (PDF): https://github.com/PSP-YN/PondSage-AI/blob/master/submission/PondSage_AI_Pitch_Deck.pdf
 - Pitch deck (PowerPoint): https://github.com/PSP-YN/PondSage-AI/blob/master/submission/PondSage_AI_Pitch_Deck.pptx
 - Demo walkthrough: `docs/DEMO_SCRIPT.md`
 
 ## Challenge timing
-The recorded build deadline was 17 December 2026. This project package was prepared/updated on 18 December 2026. Late-entry acceptance must be confirmed by the organizers; this document does not claim portal submission or on-time eligibility.
+The recorded final-submission deadline was 17 December 2026. The latest Kaggle run completed on 19 December 2026. Late-entry acceptance must be confirmed by the organizers; this document does not claim portal submission or on-time eligibility.
