@@ -28,8 +28,8 @@ These metrics measure reproduction of a programme-specific historical flag, not 
 
 ## Public model-weight releases
 
-- Hugging Face: https://huggingface.co/pspyn/PondSage-AI/tree/main/fwi-range-classifier
-- Kaggle: https://www.kaggle.com/models/pspyn13/pondsage-fwi-range-label-classifier/ScikitLearn/sklearn-fwi-range-classifier
+- Hugging Face: https://huggingface.co/pspyn/PondSage-FWI-Range-Classifier
+- Kaggle: https://www.kaggle.com/models/pspyn13/pondsage-fwi-range-label-classifier/ScikitLearn/sklearn-fwi-range-classifier/2
 
 Both releases contain the same 5.3 MB joblib artifact, evaluation JSON, sample input, prediction script and safety limitations. The Kaggle version was downloaded again and its inference output matched the Hugging Face release.
 

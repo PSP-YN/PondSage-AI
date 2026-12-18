@@ -11,7 +11,8 @@ FEATURES = ['do_mg_l','ph','turbidity_cm','tan_n_mg_l','tan_as_nh3_mg_l','nh3_mg
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--input', type=Path, required=True, help='JSON object with the model feature names.')
-    ap.add_argument('--model', type=Path, default=Path('artifacts/fwi_classifier/pondsage_fwi_range_classifier.joblib'))
+    default_model = Path(__file__).resolve().with_name('pondsage_fwi_range_classifier.joblib')
+    ap.add_argument('--model', type=Path, default=default_model)
     args = ap.parse_args()
     payload = json.loads(args.input.read_text(encoding='utf-8'))
     if not isinstance(payload, dict):

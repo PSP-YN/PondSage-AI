@@ -7,8 +7,8 @@
 - **Public demo:** https://pondsage-ai.vercel.app
 - **Source:** https://github.com/PSP-YN/PondSage-AI
 - **Kaggle evidence demo:** https://www.kaggle.com/code/pspyn13/pondsage-ai-evidence-first-demo
-- **Hugging Face model + released weights:** https://huggingface.co/pspyn/PondSage-AI/tree/main/fwi-range-classifier
-- **Kaggle model + released weights:** https://www.kaggle.com/models/pspyn13/pondsage-fwi-range-label-classifier/ScikitLearn/sklearn-fwi-range-classifier
+- **Hugging Face model + released weights:** https://huggingface.co/pspyn/PondSage-FWI-Range-Classifier
+- **Kaggle model + released weights:** https://www.kaggle.com/models/pspyn13/pondsage-fwi-range-label-classifier/ScikitLearn/sklearn-fwi-range-classifier/2
 
 ## Product prototype
 
@@ -82,7 +82,7 @@ python3.12 scripts/predict_fwi_record.py \
   --input examples/fwi_sample_record.json
 ```
 
-The same weights are available as a [Kaggle Model](https://www.kaggle.com/models/pspyn13/pondsage-fwi-range-label-classifier/ScikitLearn/sklearn-fwi-range-classifier). Full usage and safety limitations are in `release/fwi-range-classifier/README.md`. The prediction must not be used to trigger farm interventions.
+The same weights are available as a [Kaggle Model](https://www.kaggle.com/models/pspyn13/pondsage-fwi-range-label-classifier/ScikitLearn/sklearn-fwi-range-classifier/2). Full usage and safety limitations are in `release/fwi-range-classifier/README.md`. The prediction must not be used to trigger farm interventions.
 
 ## Deployment
 
