@@ -33,6 +33,8 @@ Python, HTML, CSS, JavaScript, Vercel, and the Adaption SDK for a documented syn
 ## Links
 - Live demo: https://pondsage-ai.vercel.app
 - Public source: https://github.com/PSP-YN/PondSage-AI
+- Public Kaggle notebook: https://www.kaggle.com/code/pspyn13/pondsage-ai-evidence-first-demo (published under the verified `pspyn13` account; execution status was still RUNNING at last check)
+- Hugging Face model card: https://huggingface.co/pspyn/PondSage-AI (prototype card only; no trained weights are released)
 - Pitch deck (PDF): https://github.com/PSP-YN/PondSage-AI/blob/master/submission/PondSage_AI_Pitch_Deck.pdf
 - Pitch deck (PowerPoint): https://github.com/PSP-YN/PondSage-AI/blob/master/submission/PondSage_AI_Pitch_Deck.pptx
 - Demo walkthrough: `docs/DEMO_SCRIPT.md`
