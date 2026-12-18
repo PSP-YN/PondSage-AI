@@ -1,0 +1,71 @@
+{
+  "source": "Fish Welfare Initiative, FWI Farm Data \u2014 India (June 2021\u2013August 2026)",
+  "source_commit": "2013b52dfd7f04f54410c813c1fe64f76ec04a3c",
+  "license": "CC BY 4.0",
+  "source_rows": 12431,
+  "rows_after_date_label_filter": 12431,
+  "rows_without_any_measurement_excluded": 9,
+  "exact_duplicate_records_removed": 1,
+  "retracted_nellore_rows_found_in_main_file": 0,
+  "final_records": 12421,
+  "unique_pond_groups": 317,
+  "split_rows": {
+    "train": 7855,
+    "test": 2323,
+    "validation": 2243
+  },
+  "split_pond_groups": {
+    "train": 202,
+    "validation": 51,
+    "test": 64
+  },
+  "class_counts": {
+    "in_range": 10054,
+    "out_of_range": 2367
+  },
+  "instruction_rows": 12391,
+  "instruction_split_rows": {
+    "train": 7833,
+    "test": 2316,
+    "validation": 2242
+  },
+  "features": [
+    "do_mg_l",
+    "ph",
+    "turbidity_cm",
+    "tan_n_mg_l",
+    "tan_as_nh3_mg_l",
+    "nh3_mg_l",
+    "temperature_c",
+    "tds_ppt",
+    "region",
+    "measurement_period",
+    "species",
+    "weather",
+    "ammonia_protocol",
+    "collection_year",
+    "collection_month"
+  ],
+  "excluded_fields": [
+    "pond_id from model input and exports",
+    "Observer",
+    "free-text notes",
+    "corrective actions and dosages",
+    "post-action outcomes",
+    "Parameters out of range",
+    "Is follow up",
+    "Pond status"
+  ],
+  "target_definition": "Predict the source programme's recorded `Is WQ in range?` label only; not fish health or universal water safety.",
+  "caveats": [
+    "The source contains repeated pond measurements; splits are grouped by anonymized pond ID.",
+    "Ammonia measurement protocols changed over time; separate raw measurement columns are retained without conversion.",
+    "The source label reflects programme-specific historical criteria and may change over time.",
+    "The separately published retracted Nellore CSV is not read by this script; the main file is checked for the retracted period.",
+    "This derived dataset requires human aquaculture review before it is used to provide operational advice."
+  ],
+  "outputs": [
+    "data/processed/fwi_field_records.csv",
+    "data/processed/fwi_instruction_dataset.csv"
+  ]
+}

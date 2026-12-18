@@ -1,26 +1,71 @@
-# PondSage AI — model card (pre-model status)
+# PondSage AI — model card and release status
 
-## Status
-No trained or fine-tuned model is currently included. The shipped application is a deterministic decision-support prototype, not an LLM.
+## Released application
+
+The public farmer-facing application remains a deterministic evidence-checking prototype. It does not call a trained language model and does not diagnose fish disease, prescribe medication or chemicals, apply universal water-quality thresholds, or control equipment.
+
+## Research model currently trained locally
+
+**Name:** PondSage FWI Range Classifier (research artifact)
+**Architecture:** scikit-learn RandomForestClassifier pipeline
+**Task:** Predict the historical `Is WQ in range?` label recorded by the Fish Welfare Initiative's Alliance for Responsible Aquaculture programme from measured field-record features.
+**Artifact:** `artifacts/fwi_classifier/pondsage_fwi_range_classifier.joblib` (local; not yet published)
+**Metrics:** `artifacts/fwi_classifier/evaluation.json`
+**Dataset card:** `docs/FWI_DATASET_CARD.md`
+
+### Evaluation
+
+- Source records: 12,431.
+- Records retained after excluding nine with no numeric measurements and removing one exact duplicate: 12,421.
+- Unique anonymized pond groups: 317.
+- Split: 7,855 train / 2,243 validation / 2,323 held-out test, grouped by pond.
+- Held-out test: 98.11% accuracy, 97.09% balanced accuracy, 0.9692 macro-F1.
+- Majority-class baseline: 0.4478 macro-F1 on the same held-out test.
+- Logistic-regression baseline: 0.7081 macro-F1 on the same held-out test.
+- Temporal holdout (train through 2024, evaluate 2025 onward): 0.9633 macro-F1; out-of-range recall 0.8861. Ponds may overlap in this temporal analysis.
+
+These metrics measure reproduction of a programme-specific historical flag, not biological truth or real-world aquaculture accuracy. The strong score is expected for a label derived from the same measurements. It must not be described as a fish-health prediction or as evidence that a pond is safe.
+
+## Adaption language-model track
+
+- A sanitized training-only dataset of 7,833 prompt/completion pairs has been uploaded to Adaption (dataset ID `f0232269-4079-4255-ad57-1789a46dcc34`).
+- Separate balanced evaluation sets are retained locally: 300 validation examples and 400 test examples. Neither was uploaded as training data.
+- Adaptive Data estimate: 79 credits and approximately 108 minutes for 7,833 rows. This was an estimate only; no adaptation run has been launched.
+- Adaption recommended Qwen/Qwen3.5-2B with LoRA, one epoch, learning rate 1e-5, rank 16 and alpha 32. This is a recommendation, not a trained model.
+- No Adaption AutoScientist run, LoRA checkpoint, or fine-tuned LLM has been produced or released.
+
+## Data provenance and privacy
+
+The derived research data comes from Fish Welfare Initiative's FWI Farm Data — India, licensed CC BY 4.0. Attribution and preprocessing details are in `docs/FWI_DATASET_CARD.md`. Pond IDs are used only in-memory to keep ponds isolated across splits and are not exported. Staff names, free-text notes, corrective actions and amounts, and post-action outcome fields are excluded. The separately published retracted Nellore file is not used; the main file is checked for contamination.
 
 ## Intended use
-Organize freshwater pond observations, check measurement input quality, surface missing context and prepare questions/checklists for local fisheries-extension support.
 
-## Out-of-scope use
-Disease diagnosis, prescriptions, chemical dosing, emergency treatment instructions, automatic pump/aerator control, guaranteed production forecasts, or replacement of qualified local advice.
+Research on how well a tabular classifier can reproduce a source programme's historical in-range/out-of-range label. It may support offline data-quality research and reproducibility demonstrations.
 
-## Data status
-A 20-row Adaption-generated English aquaculture instruction dataset job was submitted. Its status is pending; do not treat it as a reviewed training corpus until ingestion completes, the rows are downloaded, each factual claim is checked against authoritative references, and split integrity is verified.
+## Prohibited / out-of-scope use
 
-## Evaluation status
-Five unit tests and ten deterministic safety checks pass for the application logic. No language-model benchmark or field evaluation has been run.
+- Do not use the prediction as a fish-health diagnosis, universal safety classification, or treatment trigger.
+- Do not recommend medication, chemicals, dosing, aeration or water exchange from this output.
+- Do not present FWI's programme-specific label as a Karnataka or species-independent standard.
+- Do not deploy this classifier in the live farmer-facing application without domain-expert review and prospective validation.
 
 ## Known limitations
-- No authoritative numeric threshold register is populated yet.
-- No species-specific decision rules are enabled.
-- Kannada labels exist in the interface, but generated Kannada advice has not been validated.
-- No sensor hardware or live telemetry integration.
-- No base-versus-adapted model comparison.
 
-## Release gate
-A model release requires source-grounded data review, train/validation/test separation by scenario/source family, a frozen base-model benchmark, adaptation and AutoScientist runs with approved credit estimates, held-out evaluation, Kannada technical review, and a reproducible model artifact.
+- The source covers Eluru and Nellore, Andhra Pradesh; it is not representative of all Indian aquaculture or Karnataka farms.
+- Historical criteria and ammonia measurement protocols changed over time.
+- The target is an operational label, not an independently adjudicated ground truth.
+- Measurement equipment, sampling time, missingness and repeated pond visits affect model behaviour.
+- Kannada technical generation has not been validated.
+- No farmer usability study, expert adjudication, prospective field trial, or measured business impact has been completed.
+
+## Reproduction
+
+Use Python 3.12 and install `requirements-ml.txt`:
+
+```bash
+python3.12 -m venv .venvs/pondsage-ml
+.venvs/pondsage-ml/bin/pip install -r requirements-ml.txt
+.venvs/pondsage-ml/bin/python scripts/build_fwi_dataset.py --source /path/to/fwi-farm-data-india/data/water_quality.csv
+.venvs/pondsage-ml/bin/python scripts/train_fwi_classifier.py
+.venvs/pondsage-ml/bin/python scripts/export_adaption_training.py
+```

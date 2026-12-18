@@ -1,53 +1,32 @@
 ---
-license: mit
+license: cc-by-4.0
 language:
   - en
-  - kn
 tags:
   - aquaculture
-  - decision-support
+  - tabular-classification
   - water-quality
-  - safety
-  - prototype
+  - research
+  - responsible-ai
+library_name: sklearn
 ---
 
-# PondSage AI — Evidence-First Aquaculture Decision Support
+# PondSage AI — research model status
 
-> **Release status: prototype only. No trained or fine-tuned model weights are included in this repository.**
+PondSage is an evidence-first aquaculture record workflow. The public farmer-facing demo remains a deterministic prototype.
 
-PondSage AI is an early decision-support prototype for freshwater pond aquaculture. Its current implementation is deterministic Python logic, not a language model. It checks measurement input plausibility, surfaces missing context and uncertainty, and prepares cautious monitoring and local-expert referral checklists.
+## Current research model
 
-## Intended use
+A local scikit-learn RandomForest classifier has been trained to predict only the historical `Is WQ in range?` label recorded by the Fish Welfare Initiative's ARA programme. The local artifact is currently in `artifacts/fwi_classifier/pondsage_fwi_range_classifier.joblib`; it has not yet been uploaded to this Hugging Face repository.
 
-- Organize pond observations and measurements.
-- Identify missing species, life-stage, units, sampling and calibration context.
-- Flag malformed, implausible or conflicting inputs.
-- Prepare monitoring steps and questions for local fisheries-extension support.
+Held-out pond-group test: 98.11% accuracy, 97.09% balanced accuracy, macro-F1 0.9692. Majority baseline macro-F1: 0.4478. These metrics reflect reproduction of a programme-specific historical label, not fish-health or universal water-safety accuracy.
 
-## Out of scope
+## Adaption LLM status
 
-Disease diagnosis, prescriptions, medication, chemical dosing, guaranteed production forecasts, emergency treatment instructions, and automatic pump/aerator control.
+A train-only dataset of 7,833 examples has been uploaded to Adaption. Adaptive Data is estimated at 79 credits / 108 minutes, but no adaptation or AutoScientist training job has been launched. No LoRA checkpoint or fine-tuned LLM weights are available yet.
 
-## Model and data status
+## Data and limitations
 
-- Model architecture: not applicable; no trained model is released.
-- Weights/checkpoints: none.
-- Training dataset: none approved for training or public release.
-- Adaption pilot: 20 synthetic English examples were generated. The provider-reported score decreased from 9.0 to 8.6; preliminary heuristic review also flagged examples requiring expert review. The pilot was rejected for training and publication.
-- Evaluation: 10 deterministic input/safety checks and 5 application unit tests passed. These are not LLM benchmarks and do not establish field effectiveness.
+Derived from Fish Welfare Initiative's FWI Farm Data — India, CC BY 4.0. See the repository's `docs/FWI_DATASET_CARD.md` for attribution, preprocessing, exclusions, splits and limitations. The separately published retracted Nellore dataset is excluded. The target label is not a diagnosis, treatment trigger, or universal safety classification.
 
-## Limitations
-
-No universal or species-specific water-quality thresholds are applied. No field validation, live sensor integration, trained-model benchmark, or validated Kannada technical generation is available. This prototype must not be used as a substitute for a qualified fisheries professional.
-
-## Reproducibility
-
-The deterministic core and tests are available in the [GitHub repository](https://github.com/PSP-YN/PondSage-AI). The [hosted prototype](https://pondsage-ai.vercel.app) demonstrates the current application.
-
-## Release gate for a future model
-
-A future model release requires source-grounded dataset review, expert review, scenario/source-family-separated train/validation/test splits, a frozen baseline, reproducible training, held-out evaluation, Kannada technical review, and an actual model checkpoint. This repository must be updated only when those artifacts exist.
-
-## License
-
-MIT. See the project repository for the full license text.
+No farmer-facing use is approved without expert review and prospective field validation.

@@ -4,18 +4,39 @@
 
 ## Live demo
 
-**Public demo:** https://pondsage-ai.vercel.app  
-**Source:** https://github.com/PSP-YN/PondSage-AI
+- **Public demo:** https://pondsage-ai.vercel.app
+- **Source:** https://github.com/PSP-YN/PondSage-AI
+- **Kaggle evidence demo:** https://www.kaggle.com/code/pspyn13/pondsage-ai-evidence-first-demo
+- **Hugging Face card:** https://huggingface.co/pspyn/PondSage-AI
 
-## What works in this repository
+## Product prototype
 
-- Local web application with responsive measurement form and English/Kannada interface labels.
-- Python HTTP API with numeric input validation, context checks, sensor plausibility checks, conflict flags, and safe referral messaging.
+- Responsive web app with English and Kannada interface labels.
+- Python API for numeric input validation, context checks, sensor plausibility checks, conflict flags and cautious referral messaging.
 - JSON export and browser print/PDF workflow.
-- Automated unit tests and deterministic safety evaluation suite.
-- Adaption API integration scaffold; a 20-row synthetic pilot was generated and inspected but rejected for training/public release because the provider score declined and safety/source review is incomplete (see `docs/ADAPTION_STATUS.md`).
+- No universal water-quality thresholds, disease diagnosis, medication, chemical dosing, automatic equipment control or guaranteed outcomes.
 
-## Run locally
+## Research model and data
+
+A separate research track now uses the Fish Welfare Initiative's **FWI Farm Data — India** (CC BY 4.0):
+
+- 12,421 sanitized field records from 317 anonymized pond groups.
+- 12,391 unique instruction/response examples; 7,833 training examples uploaded to Adaption.
+- Pond-group train/validation/test split: 7,855 / 2,243 / 2,323 records.
+- A local RandomForest classifier predicts only the source programme's historical `Is WQ in range?` flag.
+- Held-out pond-group test: 98.11% accuracy, 97.09% balanced accuracy, macro-F1 0.9692. Majority baseline macro-F1: 0.4478; logistic-regression baseline: 0.7081.
+
+**Interpretation boundary:** this score measures reproduction of FWI's historical programme-specific label. It is not fish-health accuracy, a universal water-safety result, or evidence of treatment effectiveness. The classifier is not connected to the live farmer-facing app.
+
+See [`docs/FWI_DATASET_CARD.md`](docs/FWI_DATASET_CARD.md) for source attribution, licensing, exclusions, split integrity and limitations, and [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) for the model card and exact evaluation status.
+
+## Adaption LLM status
+
+The sanitized train-only dataset is uploaded to Adaption (`f0232269-4079-4255-ad57-1789a46dcc34`). Adaptive Data was estimated at 79 credits / approximately 108 minutes. The estimate did not launch a job or consume credits. AutoScientist recommended Qwen/Qwen3.5-2B with LoRA, but no adaptation job, fine-tuned LLM, LoRA checkpoint, or LLM weights have been produced yet. Training requires a separate cost estimate and approval.
+
+The previous 20-row synthetic pilot was rejected because its provider score declined from 9.0 to 8.6 and source/safety review was incomplete. It is not used for the current training set.
+
+## Run the web prototype locally
 
 ```bash
 cd /home/psp/projects/PondSage-AI
@@ -24,7 +45,7 @@ python3 scripts/server.py --host 127.0.0.1 --port 8765
 
 Open `http://127.0.0.1:8765`.
 
-Run checks:
+Run application checks:
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -32,30 +53,42 @@ python3 scripts/evaluate.py
 curl -fsS http://127.0.0.1:8765/health
 ```
 
-## Adaption workflow
+## Reproduce the research classifier
 
-The project uses Adaption's SDK from the local `.venv` (install with `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`). The API key is stored in `.env`, which is excluded by `.gitignore`. Never commit or share that file. The current pilot generation request is a 20-row English aquaculture instruction dataset. The 20-row pilot completed and was downloaded for inspection. It is not approved for training or release: its reported score decreased from 9.0 to 8.6, and generated content still needs source and expert safety review. No Adaptive Data or AutoScientist training was launched. Credit-consuming runs require a fresh estimate and separate approval.
+Use Python 3.12 and install the pinned ML dependencies:
+
+```bash
+python3.12 -m venv /home/psp/.venvs/pondsage-ml
+/home/psp/.venvs/pondsage-ml/bin/pip install -r requirements-ml.txt
+```
+
+Clone the licensed source dataset, then run:
+
+```bash
+/home/psp/.venvs/pondsage-ml/bin/python scripts/build_fwi_dataset.py \
+  --source /path/to/fwi-farm-data-india/data/water_quality.csv
+/home/psp/.venvs/pondsage-ml/bin/python scripts/train_fwi_classifier.py
+/home/psp/.venvs/pondsage-ml/bin/python scripts/export_adaption_training.py
+```
+
+To run an offline research prediction, provide a JSON file containing the model feature names and run `scripts/predict_fwi_record.py`. The prediction must not be used to trigger farm interventions.
 
 ## Deployment
 
-The frontend and Python API are deployed on Vercel. Public access was verified with HTTP 200 for the page, health endpoint, and a POST assessment request. Deployment protection was disabled for this project so judges can open the demo without signing in.
+The frontend and Python API are deployed on Vercel. Public access was previously verified for the page, health endpoint and assessment endpoint. Deployment protection is disabled for judge/demo access.
 
-## Challenge timing
+## Evidence boundaries
 
-The Adaptive Intelligence Challenge build window was recorded as closing on 17 December 2026. This project was assembled on 18 December 2026; check the official portal for late-entry acceptance. A public demo and source repository do not mean the challenge entry has been submitted.
+No expert adjudication, farmer pilot, field validation, Kannada technical generation review, measured yield improvement, mortality reduction, paying customer, or production readiness is claimed. The product remains a prototype and the tabular classifier remains a research artifact.
 
-## Important status and limitations
+## Project structure
 
-This repository currently contains a **working deterministic prototype**, not a trained or fine-tuned AI model. The local evaluation measures input validation and safety messaging only; it is not a base-vs-adapted model benchmark or evidence of improved aquaculture advice. The synthetic Adaption pilot completed but was not accepted for training or release; it is not source-verified. Do not claim model training, field validation, scientific accuracy, live sensor integration, or production readiness until those steps are independently completed.
-
-The prototype deliberately does not apply universal numeric water-quality thresholds, diagnose disease, prescribe chemicals/medication, control aerators/pumps, or guarantee yield. Species, life stage, units, sampling time, test method, calibration, culture system, and local extension guidance matter.
-
-## Project evidence
-
-- Dataset specification: `docs/DATASET_SPEC.md`
-- Evidence register: `docs/SOURCES.md`
-- Adaption workflow docs: `docs/adaptive-data.md`, `docs/quickstart.md`
-- Current Adaption job status and acceptance review: `docs/ADAPTION_STATUS.md`
-- Final submission copy: `submission/FINAL_SUBMISSION.md`
-- Pitch deck: `submission/PondSage_AI_Pitch_Deck.pptx` and PDF export.
-- Local deterministic evaluation: `reports/local-evaluation.json`
+- `pondsage_core.py` — deterministic evidence checks.
+- `api/analyze.py` — assessment API.
+- `scripts/build_fwi_dataset.py` — source filtering, privacy minimization and group split.
+- `scripts/train_fwi_classifier.py` — baseline comparison, model selection and held-out evaluation.
+- `scripts/export_adaption_training.py` — train-only upload and balanced held-out evaluation exports.
+- `scripts/predict_fwi_record.py` — offline research inference.
+- `docs/FWI_DATASET_CARD.md` — source, licence, data quality and limitations.
+- `docs/STARTUP_VALIDATION_PLAN.md` — startup validation gates.
+- `docs/FARMER_DISCOVERY_GUIDE.md` — farmer/expert interview protocol.

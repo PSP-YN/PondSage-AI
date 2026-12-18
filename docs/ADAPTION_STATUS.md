@@ -1,21 +1,34 @@
-# Adaption job status and acceptance review
+# Adaption workflow status
 
-- SDK: `adaption==0.21.0` (local virtual environment).
-- API authentication: verified. The API key remains in the local, ignored `.env` file.
-- Dataset generation: completed for 20 English freshwater aquaculture instruction examples.
+## Previous synthetic pilot
+
 - Dataset ID: `6289ff3f-f8ec-4c71-9e2d-412a7d2626ab`.
-- Final status: `succeeded`; 20 rows; all rows downloaded locally as JSONL for inspection.
-- Adaption-reported evaluation: grade B before and after; score 9.0 before, 8.6 after (-4.4%).
-- Generation estimate: 2 credits. The actual account debit has not been independently verified.
-- Acceptance decision: **not accepted for training or public release**. The evaluation score declined, and a preliminary heuristic scan flagged multiple generated answers for treatment-related language, unverified claims, or numeric-unit/dose patterns. These are review flags, not proof of a specific unsafe instruction; full expert review is still required.
-- Raw generated data is retained locally for review and is excluded from Git and the submission archive.
-- Adaptive Data, AutoScientist, model training, benchmark runs, and model publishing: not launched.
-- No model checkpoint, Hugging Face release, or Kaggle release exists.
+- 20 generated examples completed.
+- Provider score declined from 9.0 to 8.6 (4.4% regression; grade B).
+- The synthetic examples were not accepted for training or release and remain excluded from the current data pipeline.
 
-## Why the generated dataset is not included
+## FWI field-data training set
 
-The generated examples are synthetic and have not been verified against authoritative aquaculture references or reviewed by a qualified fisheries expert. The provider's score decreased rather than improved. Publishing or training on these examples now would overstate evidence quality. The deterministic prototype therefore remains the submission artifact; it is not represented as a trained AI model.
+- Source: Fish Welfare Initiative, FWI Farm Data — India, CC BY 4.0.
+- Local train-only file: `data/processed/fwi_adaption_train.csv`.
+- Adaption dataset ID: `f0232269-4079-4255-ad57-1789a46dcc34`.
+- Ingestion status: `succeeded`; 7,833 rows.
+- Validation and test: separate balanced files (300 validation, 400 test); not uploaded as training data.
+- Data preparation excludes pond IDs, staff names, free-text notes, corrective-action instructions/amounts, and post-action outcomes. The retracted Nellore file is excluded and the main file is checked for the retracted period.
 
-## Reproducibility and next gate
+## Estimates and model configuration
 
-The dataset can be retrieved using the ID above. Before any training, each example needs source verification, unit/context review, species-specific review, and safety review by an aquaculture subject-matter expert. Any subsequent credit-consuming operation requires a fresh cost estimate and explicit approval.
+- Adaptive Data estimate for all 7,833 train rows: 79 credits, approximately 108 minutes.
+- The request used `estimate=True`; no Adaptive Data job was started and no credits were consumed by that estimate.
+- AutoScientist recommended `Qwen/Qwen3.5-2B`, LoRA, one epoch, learning rate `1e-5`, rank `16`, alpha `32`, and completion-only loss. This recommendation is not a training run.
+- Training cost has not yet been quoted. No AutoScientist experiment has been launched, no checkpoint exists, and no fine-tuned LLM is released.
+
+## Next gated actions
+
+1. Obtain explicit approval for the 79-credit Adaptive Data run.
+2. Run adaptation and inspect row-level changes, score, source-label preservation, and safety constraints.
+3. Obtain a separate training-cost estimate or platform quote before launching AutoScientist.
+4. Train only after approval; compare the base and adapted model on the same untouched 400-row test set.
+5. Release weights only if the held-out benchmark improves without increasing unsafe or unsupported claims.
+
+The 79-credit estimate is not permission to spend. The local RandomForest research classifier is separate from the Adaption language-model track.

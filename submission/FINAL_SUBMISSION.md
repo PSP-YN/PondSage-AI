@@ -1,43 +1,30 @@
-# PondSage AI — Submission Brief
+# PondSage AI — project evidence snapshot
 
 ## Project title
 PondSage AI
 
 ## One-line pitch
-An evidence-first pond decision-support tool that helps small freshwater aquaculture farmers organize water-quality observations, detect missing or conflicting measurements, and prepare safer follow-up with fisheries-extension staff.
+An evidence-first pond record assistant that helps freshwater aquaculture operators capture observations, surface missing context and prepare better-supported follow-up with fisheries-extension professionals.
 
-## Problem
-Small pond operators often rely on handwritten records, intermittent water tests, and informal advice. A reading without its unit, sampling time, species context, or calibration status can be misleading. Conflicting sensor and manual readings make decisions harder, while generic advice can encourage inappropriate interventions.
+## Product prototype
+The responsive web application and Python API validate measurements, identify missing species/life-stage/unit/sampling context, flag implausible or conflicting readings, and prepare cautious next steps. It deliberately does not diagnose disease, prescribe medication or chemicals, apply universal thresholds, or control equipment.
 
-## Solution
-PondSage AI structures pond observations and checks whether essential context is present before interpreting them. It flags incomplete units, missing species or sampling context, questionable sensor readings, and conflicting measurements. It then produces a cautious checklist of information to verify and when to seek qualified fisheries-extension support. The interface includes English and Kannada labels and can export a report for follow-up.
+## Research data and classifier
+The research track uses Fish Welfare Initiative's FWI Farm Data — India under CC BY 4.0. The local preprocessing pipeline retained 12,421 records from 317 anonymized pond groups, excluded records without measurements, removed an exact duplicate, excluded staff/free-text/action fields, and kept train/validation/test splits grouped by pond.
 
-## What is implemented
-- Responsive web interface and Python API.
-- Input validation and missing-context checks.
-- Sensor plausibility and conflicting-reading flags.
-- Cautious escalation messaging; no automatic diagnosis or treatment prescription.
-- JSON export and browser print/PDF workflow.
-- Public Vercel demo and public GitHub source.
+A RandomForest classifier predicts only the source programme's historical `Is WQ in range?` flag. On a held-out pond-group test it achieved 98.11% accuracy, 97.09% balanced accuracy and 0.9692 macro-F1. The majority baseline achieved 0.4478 macro-F1 and logistic regression achieved 0.7081. This is reproduction of a programme-specific label, not fish-health or universal water-safety accuracy.
 
-## Technology
-Python, HTML, CSS, JavaScript, Vercel, and the Adaption SDK for a documented synthetic-data experiment. The current deployed assessment logic is deterministic; it is not a trained or fine-tuned model.
+## Adaption status
+A train-only dataset of 7,833 examples was uploaded to Adaption. Adaptive Data was estimated at 79 credits / 108 minutes; no job was launched and no credits were consumed by the estimate. AutoScientist recommended Qwen/Qwen3.5-2B with LoRA. No fine-tuned LLM or LoRA checkpoint exists yet; the training run requires a separate cost estimate and approval.
 
 ## Evidence and limitations
-- Unit tests: 5/5 passed.
+- Application unit tests: 5/5 passed.
 - Deterministic safety checks: 10/10 passed.
-- These checks evaluate input handling and safety messaging only. They are not an AI quality benchmark or field validation.
-- A 20-row synthetic Adaption dataset generation job completed, but its reported score decreased from 9.0 to 8.6 (grade B). The data was not accepted for training or release because source verification and expert safety review remain incomplete.
-- No model training, field trial, measured farmer impact, live sensor integration, or production-readiness claim is made.
+- Research classifier held-out evaluation: documented in `artifacts/fwi_classifier/evaluation.json`.
+- No expert adjudication, farmer field trial, Kannada technical review, measured impact, or production readiness is claimed.
 
-## Links
-- Live demo: https://pondsage-ai.vercel.app
-- Public source: https://github.com/PSP-YN/PondSage-AI
-- Public Kaggle notebook: https://www.kaggle.com/code/pspyn13/pondsage-ai-evidence-first-demo (published under the verified `pspyn13` account; latest run reached COMPLETE, and the execution log confirms the core import, sample scenario and input-validation smoke checks passed).
-- Hugging Face model card: https://huggingface.co/pspyn/PondSage-AI (prototype card only; no trained weights are released)
-- Pitch deck (PDF): https://github.com/PSP-YN/PondSage-AI/blob/master/submission/PondSage_AI_Pitch_Deck.pdf
-- Pitch deck (PowerPoint): https://github.com/PSP-YN/PondSage-AI/blob/master/submission/PondSage_AI_Pitch_Deck.pptx
-- Demo walkthrough: `docs/DEMO_SCRIPT.md`
-
-## Challenge timing
-The recorded final-submission deadline was 17 December 2026. The latest Kaggle run completed on 19 December 2026. Late-entry acceptance must be confirmed by the organizers; this document does not claim portal submission or on-time eligibility.
+## Public links
+- Demo: https://pondsage-ai.vercel.app
+- GitHub: https://github.com/PSP-YN/PondSage-AI
+- Kaggle demo: https://www.kaggle.com/code/pspyn13/pondsage-ai-evidence-first-demo
+- Hugging Face card: https://huggingface.co/pspyn/PondSage-AI

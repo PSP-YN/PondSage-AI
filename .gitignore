@@ -13,3 +13,7 @@ cache/
 
 # Locally downloaded synthetic data pending review
 data/generated_adaption_pilot.jsonl
+# Local ML artifacts and source data downloads
+.venv-ml/
+artifacts/fwi_classifier/*.joblib
+/tmp/fwi-farm-data-india/
