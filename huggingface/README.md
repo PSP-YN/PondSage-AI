@@ -9,7 +9,6 @@ tags:
   - water-quality
   - safety
   - prototype
-pipeline_tag: text-generation
 ---
 
 # PondSage AI — Evidence-First Aquaculture Decision Support
