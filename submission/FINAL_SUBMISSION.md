@@ -15,7 +15,7 @@ The research track uses Fish Welfare Initiative's FWI Farm Data — India under 
 A RandomForest classifier predicts only the source programme's historical `Is WQ in range?` flag. On a held-out pond-group test it achieved 98.11% accuracy, 97.09% balanced accuracy and 0.9692 macro-F1. The majority baseline achieved 0.4478 macro-F1 and logistic regression achieved 0.7081. This is reproduction of a programme-specific label, not fish-health or universal water-safety accuracy.
 
 ## Adaption status
-A train-only dataset of 7,833 examples was uploaded to Adaption. Adaptive Data was estimated at 79 credits / 108 minutes; no job was launched and no credits were consumed by the estimate. AutoScientist recommended Qwen/Qwen3.5-2B with LoRA. No fine-tuned LLM or LoRA checkpoint exists yet; the training run requires a separate cost estimate and approval.
+A train-only dataset of 7,833 examples was uploaded to Adaption. The user-approved 79-credit Adaptive Data job completed all 7,833 rows. Its provider score declined from 9.0 to 8.6 (-4.4%), and inspection found enhanced responses that omit or contradict source labels. The processed output was rejected for fine-tuning. AutoScientist recommended Qwen/Qwen3.5-2B with LoRA, but no fine-tuned LLM or LoRA checkpoint exists. The existing RandomForest classifier is the only trained/released research model.
 
 ## Evidence and limitations
 - Application unit tests: 5/5 passed.

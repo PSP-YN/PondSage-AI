@@ -17,8 +17,8 @@ PondSage is an evidence-first workflow for freshwater pond operators. It structu
 - 12,391 unique instruction/response pairs were prepared; 7,833 training rows were uploaded to Adaption. Separate 300-row validation and 400-row balanced test sets remain outside training.
 - A local RandomForest classifier predicts the source programme's historical `Is WQ in range?` flag: held-out pond-group test accuracy 98.11%, macro-F1 0.9692. Majority baseline macro-F1 0.4478; logistic-regression baseline 0.7081.
 - This is not a fish-health or universal water-safety model. The label is programme-specific and historically variable.
-- Adaption Adaptive Data: 79-credit run approved and launched; processing is ongoing.
-- No Adaption AutoScientist fine-tuned LLM, LoRA checkpoint, or LLM model weights have been produced yet.
+- Adaption Adaptive Data: the approved 79-credit job completed 7,833/7,833 rows. Provider score declined 4.4% (9.0 to 8.6), and enhanced outputs contain omissions/contradictions against source labels; the processed output is rejected for fine-tuning.
+- No Adaption AutoScientist fine-tuned LLM, LoRA checkpoint, or LLM model weights have been produced. The existing released RandomForest classifier is the only trained/released research model. See `reports/adaption_output_audit.md`.
 
 ## Public links
 

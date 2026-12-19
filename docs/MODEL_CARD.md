@@ -35,11 +35,15 @@ Both releases contain the same 5.3 MB joblib artifact, evaluation JSON, sample i
 
 ## Adaption language-model track
 
-- A sanitized training-only dataset of 7,833 prompt/completion pairs has been uploaded to Adaption (dataset ID `f0232269-4079-4255-ad57-1789a46dcc34`). The 79-credit Adaptive Data run was started after approval (new dataset ID `329b735a-c63e-406c-98cf-744bc9c01145`) and is still processing; progress was 0/7,833 at last check.
+- A sanitized training-only dataset of 7,833 prompt/completion pairs was uploaded to Adaption (dataset ID `f0232269-4079-4255-ad57-1789a46dcc34`).
+- The user-approved Adaptive Data run completed successfully: output dataset `329b735a-c63e-406c-98cf-744bc9c01145`, 7,833/7,833 rows processed.
+- Provider evaluation summary: grade B before and after; score 9.0 before and 8.6 after (-4.4%).
+- Export inspection found that generated enhanced responses sometimes omit the known source label or state a conflicting label. The original completion field preserves the source label, but the enhanced completion field is not reliable enough for supervised fine-tuning. The processed output is rejected for training and release.
 - Separate balanced evaluation sets are retained locally: 300 validation examples and 400 test examples. Neither was uploaded as training data.
-- Adaptive Data estimate: 79 credits and approximately 108 minutes for 7,833 rows. This was an estimate only; no adaptation run has been launched.
 - Adaption recommended Qwen/Qwen3.5-2B with LoRA, one epoch, learning rate 1e-5, rank 16 and alpha 32. This is a recommendation, not a trained model.
-- No Adaption AutoScientist run, LoRA checkpoint, or fine-tuned LLM has been produced or released.
+- No Adaption AutoScientist run, LoRA checkpoint, or fine-tuned LLM has been produced or released. No additional training spend is authorized by this status update.
+- Detailed evidence: `reports/adaption_output_audit.md` and `docs/ADAPTION_STATUS.md`.
+
 
 ## Data provenance and privacy
 

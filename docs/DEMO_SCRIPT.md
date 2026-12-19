@@ -16,4 +16,4 @@ Check conflicting readings and unusual fish behaviour. Submit. Show repeat measu
 Export JSON and show structured observations, findings, next steps and limitations.
 
 **1:35–2:00 — Technical credibility and roadmap**  
-Show automated tests and evaluation report. Explain that the Adaption dataset job is pending and model training/held-out benchmarking are not claimed until completed.
+Show automated tests and evaluation report. Explain that Adaption processing completed but its score regressed and enhanced outputs failed source-label fidelity checks; do not use this output for fine-tuning. No fine-tuned LLM is claimed.

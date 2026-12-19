@@ -33,7 +33,7 @@ See [`docs/FWI_DATASET_CARD.md`](docs/FWI_DATASET_CARD.md) for source attributio
 
 ## Adaption LLM status
 
-The sanitized train-only dataset is uploaded to Adaption (`f0232269-4079-4255-ad57-1789a46dcc34`). The user-approved 79-credit Adaptive Data job is running (estimated 108 minutes). It has not completed. AutoScientist recommends Qwen/Qwen3.5-2B with LoRA. No fine-tuned LLM, LoRA checkpoint, or LLM weights have been produced yet; the separate training run requires a cost quote and approval.
+The sanitized train-only dataset is uploaded to Adaption (`f0232269-4079-4255-ad57-1789a46dcc34`). The user-approved 79-credit Adaptive Data job completed all 7,833 rows in output dataset `329b735a-c63e-406c-98cf-744bc9c01145`. However, the provider evaluation score declined from 9.0 to 8.6 (-4.4%), and inspection found enhanced responses that omit or contradict the source label. The processed output is therefore rejected for fine-tuning. AutoScientist recommends Qwen/Qwen3.5-2B with LoRA, but no AutoScientist training run, fine-tuned LLM, LoRA checkpoint, or LLM weights exist. See `reports/adaption_output_audit.md`.
 
 The previous 20-row synthetic pilot was rejected because its provider score declined from 9.0 to 8.6 and source/safety review was incomplete. It is not used for the current training set.
 

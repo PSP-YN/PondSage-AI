@@ -25,7 +25,7 @@ See [`fwi-range-classifier/README.md`](fwi-range-classifier/README.md) for runti
 
 ## Adaption language-model status
 
-The train-only dataset of 7,833 examples is undergoing Adaption Adaptive Data processing. No fine-tuned LLM or LoRA checkpoint has been produced yet. The subsequent AutoScientist run and its cost are separate; do not treat the classifier in this repository as a fine-tuned language model.
+The user-approved Adaption Adaptive Data run completed 7,833/7,833 rows, but its provider score declined from 9.0 to 8.6 (-4.4%). Inspection found enhanced responses that omit or contradict source labels, so the processed output was rejected for fine-tuning. No AutoScientist training run, fine-tuned LLM, or LoRA checkpoint has been produced. The released RandomForest classifier described above is the only trained/released model. See `reports/adaption_output_audit.md` in the GitHub project for details.
 
 ## Data and limitations
 
